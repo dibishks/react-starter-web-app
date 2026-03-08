@@ -6,22 +6,22 @@ const Footer: React.FC = () => {
 
   const footerLinks = {
     product: [
-      { name: 'Features', href: '/features' },
-      { name: 'Pricing', href: '/pricing' },
-      { name: 'Documentation', href: '/docs' },
-      { name: 'API', href: '/api' },
+      { name: 'Home', href: '/' },
+      { name: 'Services', href: '/services' },
+      { name: 'About', href: '/about' },
+      { name: 'Contact', href: '/contact' },
     ],
     company: [
       { name: 'About', href: '/about' },
-      { name: 'Blog', href: '/blog' },
-      { name: 'Careers', href: '/careers' },
+      { name: 'Home', href: '/' },
+      { name: 'Services', href: '/services' },
       { name: 'Contact', href: '/contact' },
     ],
     legal: [
-      { name: 'Privacy Policy', href: '/privacy' },
-      { name: 'Terms of Service', href: '/terms' },
-      { name: 'Cookie Policy', href: '/cookies' },
-      { name: 'GDPR', href: '/gdpr' },
+      { name: 'Privacy', href: '/contact' },
+      { name: 'Terms', href: '/contact' },
+      { name: 'Cookies', href: '/contact' },
+      { name: 'Compliance', href: '/contact' },
     ],
   };
 
@@ -59,10 +59,9 @@ const Footer: React.FC = () => {
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
       <div className="max-w-7xl mx-auto container-padding py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
           <div className="col-span-1 lg:col-span-1">
-            <Link 
-              to="/" 
+            <Link
+              to="/"
               className="text-xl font-bold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
             >
               YourApp
@@ -86,7 +85,6 @@ const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Product Links */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
               Product
@@ -105,7 +103,6 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Company Links */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
               Company
@@ -124,7 +121,6 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Legal Links */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
               Legal
@@ -144,14 +140,13 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Section */}
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-600 dark:text-gray-300 text-sm">
               &copy; {currentYear} YourApp, Inc. All rights reserved.
             </p>
             <p className="text-gray-600 dark:text-gray-300 text-sm mt-4 md:mt-0">
-              Made with ❤️ using React & Tailwind CSS
+              Made with love using React and Tailwind CSS
             </p>
           </div>
         </div>

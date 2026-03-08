@@ -28,6 +28,9 @@ npm install react-router-dom autoprefixer postcss
 # Install Tailwind CSS v3 (stable version)
 npm install -D tailwindcss@^3.4.0
 
+# Install cross-platform cleanup utility used in npm scripts
+npm install -D rimraf
+
 # Install ESLint and Prettier dependencies
 npm install --save-dev eslint prettier eslint-plugin-react eslint-plugin-react-hooks @typescript-eslint/eslint-plugin @typescript-eslint/parser eslint-config-prettier eslint-plugin-prettier eslint-plugin-jsx-a11y eslint-plugin-react-refresh
 
@@ -137,69 +140,32 @@ export default {
 "@ | Out-File -FilePath "src/index.css" -Encoding UTF8
 
 # Step 7: Create ESLint configuration
-Write-Host "🔍 Setting up ESLint and Prettier..." -ForegroundColor Yellow
+Write-Host "Setting up ESLint and Prettier..." -ForegroundColor Yellow
 @"
-module.exports = {
-  root: true,
-  env: {
-    browser: true,
-    es2020: true,
-    node: true,
-  },
-  extends: [
-    'eslint:recommended',
-    '@typescript-eslint/recommended',
-    'plugin:react/recommended',
-    'plugin:react-hooks/recommended',
-    'plugin:jsx-a11y/recommended',
-    'prettier',
-  ],
-  ignorePatterns: ['dist', '.eslintrc.js'],
-  parser: '@typescript-eslint/parser',
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    ecmaFeatures: {
-      jsx: true,
-    },
-  },
-  plugins: [
-    'react',
-    'react-hooks',
-    'react-refresh',
-    '@typescript-eslint',
-    'jsx-a11y',
-    'prettier',
-  ],
-  rules: {
-    'react-refresh/only-export-components': [
-      'warn',
-      { allowConstantExport: true },
-    ],
-    'react/react-in-jsx-scope': 'off',
-    'react/prop-types': 'off',
-    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-    '@typescript-eslint/explicit-function-return-type': 'off',
-    '@typescript-eslint/explicit-module-boundary-types': 'off',
-    '@typescript-eslint/no-explicit-any': 'warn',
-    'prettier/prettier': 'error',
-    'jsx-a11y/anchor-is-valid': [
-      'error',
-      {
-        components: ['Link'],
-        specialLink: ['hrefLeft', 'hrefRight'],
-        aspects: ['invalidHref', 'preferButton'],
-      },
-    ],
-  },
-  settings: {
-    react: {
-      version: 'detect',
-    },
-  },
-};
-"@ | Out-File -FilePath ".eslintrc.js" -Encoding UTF8
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
+export default defineConfig([
+  globalIgnores(['dist', 'node_modules']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs['recommended-latest'],
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+  },
+])
+"@ | Out-File -FilePath "eslint.config.js" -Encoding UTF8
 # Step 8: Create Prettier configuration
 @"
 {
@@ -228,8 +194,8 @@ $packageJson.scripts = [PSCustomObject]@{
     "format:check" = "prettier --check `"src/**/*.{js,jsx,ts,tsx,json,css,md}`""
     "type-check" = "tsc --noEmit"
     "preview" = "vite preview"
-    "clean" = "rm -rf dist"
-    "test" = "echo `"Error: no test specified`" && exit 1"
+    "clean" = "rimraf dist"
+    "test" = "echo `"No tests configured`""
 }
 $packageJson | ConvertTo-Json -Depth 10 | Out-File -FilePath "package.json" -Encoding UTF8
 
